@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fate loading · the sauce</title>
-<meta name="description" content="The exact prompts behind every fate loading Reel. Copy the shots, cook your own what-if.">
+<meta name="description" content="The prompts behind every fate loading Reel. Three free, or the whole kit for $19.">
 <style>
   :root { --bg: #08080D; --card: #111119; --line: #26263A; --text: #F4F4F7; --dim: #8E8EA3; --lime: #C8FF2E; --hot: #FF3DA5; }
   * { box-sizing: border-box; }
@@ -42,6 +42,8 @@
   .offer .big { font-size: 22px; font-weight: 900; line-height: 1.15; color: var(--text); margin: 0 0 8px; }
   .offer .big em { font-style: normal; color: var(--lime); }
   .small { font-size: 13px; }
+  .list { margin: 0 0 4px; padding-left: 18px; color: var(--dim); }
+  .list li { margin: 0 0 4px; }
   .bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(8,8,13,0.94); border-top: 1px solid var(--line); backdrop-filter: blur(8px); }
   .bar p { margin: 0; flex: 1; min-width: 0; font-size: 13px; line-height: 1.3; color: var(--text); }
   .bar p span { color: var(--lime); font-weight: 800; }
@@ -53,7 +55,22 @@
 
   <p class="loading">SAUCE LOADED</p>
   <h1>you said sauce.<br><em>here's the sauce.</em></h1>
-  <p>Every Reel is a few AI shots stitched together. Below are the <strong>exact prompts</strong>, shot by shot. Copy them, swap the duck for your cat, cook your own.</p>
+  <p>Every Reel on this account is written and made by a bot. Below are <strong>three free prompts</strong>, shot by shot. The full kit has the rest.</p>
+
+  <div class="offer kit" id="kit">
+    <p class="big">The whole machine: <em>$19.</em></p>
+    <p>The <strong>Faceless Comedy Reel Kit</strong> is everything behind this account, as one PDF:</p>
+    <ul class="small list">
+      <li>the writer prompt and the fact-check prompt we run on every script</li>
+      <li>4 fill-in formats that get sent to friends (fix-it, film study, villain, what-if timeline)</li>
+      <li>39 finished what-if scripts with every picture prompt, ready to make tonight</li>
+      <li>the picture style and a 20-minute build with free tools</li>
+    </ul>
+    <a class="cta" href="GUMROAD_URL" rel="noopener" target="_blank">Get the kit, $19 →</a>
+    <p class="small">My own product, sold through Gumroad. Instant download.</p>
+  </div>
+
+  <p class="loading">FREE SAMPLES BELOW</p>
 
   <div class="offer">
     <p class="big">Cook it free. <em>Up to 50% off</em> for 3 hours.</p>
@@ -114,16 +131,16 @@
   </article>
 
   <div class="offer">
-    <p class="big">Your turn. <em>What if…?</em></p>
-    <p>Pick a dumb question, write 3 shots that escalate, add "low-poly 3D, bright flat colors, vertical 9:16" to each. That's the whole recipe.</p>
-    <a class="cta" href="https://higgsfield.ai/auth/sign-up?fpr=loop-655ce0" rel="sponsored noopener" target="_blank">Start cooking free →</a>
+    <p class="big">Want 39 more? <em>$19.</em></p>
+    <p>The kit has 39 finished scripts with every picture prompt, plus the prompts that write new ones.</p>
+    <a class="cta" href="GUMROAD_URL" rel="noopener" target="_blank">Get the kit, $19 →</a>
   </div>
 
   <p class="small">Higgsfield links on this page are affiliate links. Every clip in my Reels is AI-generated.</p>
 </main>
 <div class="bar" id="bar" hidden>
-  <p><span>Free Higgsfield account</span><br>up to 50% off for 3 hours</p>
-  <a href="https://higgsfield.ai/auth/sign-up?fpr=loop-655ce0" rel="sponsored noopener" target="_blank">Sign up free →</a>
+  <p><span>Faceless Comedy Reel Kit</span><br>39 scripts + every prompt, $19</p>
+  <a href="GUMROAD_URL" rel="noopener" target="_blank">Get it →</a>
 </div>
 <script>
   const copy = async (id) => navigator.clipboard.writeText(document.getElementById(id).innerText);
@@ -135,7 +152,7 @@
       setTimeout(() => (b.textContent = label), 1600);
     });
   });
-  // The sign-up bar shows only while neither big sign-up button is on screen.
+  // The kit bar shows only while no big button is on screen.
   const bar = document.getElementById("bar"), seen = new Set();
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
